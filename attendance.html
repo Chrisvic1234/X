@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="asset/js/tailwind-browser.js"></script>
+    <script src="asset/js/jspdf.umd.min.js"></script>
+    <script src="asset/js/jspdf.plugin.autotable.min.js"></script>
+    <link rel="stylesheet" href="asset/css/attendance.css">
+    <link rel="stylesheet" href="asset/css/fontawesome.css">
+<title>Attendxx - Attendance Records</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%239900CC'/><text x='16' y='23' font-size='19' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>A</text></svg>">
+</head>
+<body class="flex bg-[#121212] flex-row">
+    <div class="flex flex-row w-full h-full " id="Body-container">
+    <!-- Side bar -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+    <section class="shrink-0" id="Section1">
+<nav class="w-55 h-full bg-[#0E1142] lg:w-65 fixed -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out p-1 flex text-white z-50" id="FirstNAv">
+        <div class="w-full flex flex-col p-2 lg:p-3">
+            <header class="flex gap-3 flex-row items-center ">
+               <i class="fa-solid fa-fingerprint font-bold text-xl lg:text-3xl text-white"></i>
+                <p class="text-[25px] lg:text-[30px] font-bold">BIOATTEND</p>
+              
+            </header>
+            <div class="flex mt-4 "><p class="text-[12px] lg:text-[16px] font-semibold">SMART ATTENDANCE SYSTEM</p></div>
+            <div class="flex flex-col mt-7">
+                <p class="font-semibold text-lg lg:text-xl">MAIN MENU</p>
+                <a href="index.html" class="flex flex-row mt-3 gap-4 items-center text-[14px] lg:text-[16px] cursor-pointer hover:bg-[#9900CC] rounded-lg h-10 p-2 hover:text-white">
+ <i class="fa-solid fa-gauge-high"></i>
+                    <p>Dashboard</p>              
+</a>      
+                   <a href="attendance.html" class="flex flex-row mt-1 gap-4 items-center cursor-pointer text-[14px] lg:text-[16px] hover:bg-[#9900CC] rounded-lg h-10 p-2 hover:text-white">
+                   <i class="fa-solid fa-clipboard-check"></i>
+                    <p>Attendance</p>
+    </a>
+                <a href="students.html" class="flex flex-row mt-1 gap-4 items-center text-[14px] lg:text-[16px] cursor-pointer hover:bg-[#9900CC] rounded-lg h-10 p-2 hover:text-white">
+                   <i class="fa-solid fa-users"></i>
+                    <p>Students</p>
+                </a>
+                <a href="courses.html" class="flex flex-row mt-1 gap-4 items-center text-[14px] lg:text-[16px] cursor-pointer hover:bg-[#9900CC] rounded-lg h-10 p-2 hover:text-white">
+                   <i class="fa-solid fa-book-open"></i>
+                    <p>Courses</p>
+                </a>
+                <nav class="flex flex-row mt-1 gap-4 items-center text-[14px] lg:text-[16px] cursor-pointer hover:bg-[#9900CC] rounded-lg h-10 p-2 hover:text-white">
+                   <i class="fa-solid fa-chalkboard-user"></i>
+                    <p>Lecturers & Staffs</p>
+                </nav>
+                <nav class="flex flex-row mt-1 gap-4 items-center text-[14px] lg:text-[16px] cursor-pointer hover:bg-[#9900CC] rounded-lg h-10 p-2 hover:text-white">
+                   <i class="fa-solid fa-chart-line"></i>
+                    <p>Reports & Analytics</p>
+                </nav>
+    
+            </div>
+            <div class="flex flex-col mt-4">
+                <p class="font-semibold text-lg lg:text-xl">ADMINSTRATION</p>
+                <nav class="flex flex-row mt-3 gap-4 cursor-pointer items-center text-[14px] lg:text-[16px] hover:bg-[#9900CC] rounded-lg h-10 p-2 hover:text-white">
+                   <i class="fa-solid fa-fingerprint"></i>
+                    <p>Biometric Devices</p>
+             </div>
+                <nav class="flex flex-row mt-1 gap-4 cursor-pointer items-center text-[14px] lg:text-[16px] hover:bg-[#9900CC] rounded-lg h-10 p-2 hover:text-white">
+                   <i class="fa-solid fa-gear"></i>
+                    <p>Settings</p>
+                </nav>
+            <footer class="w-full h-15  items-center justify-center flex gap-3 flex-row mt-15">
+                <div class="w-12 h-12 bg-white text-[#0E1142] flex justify-center items-center font-bold text-[14px] rounded-full">AD</div>
+                <p class="font-semibold text-[15px] lg:text-[18px]">Department Admin</p>
+            </footer>
+            
+        </div>
+    </nav>
+    </section>         
+    
+             
+     <!-- other section -->
+     
+    <section class="flex-1 min-w-0 min-h-screen">
+        <nav class=" w-full flex p-3 sm:p-4 lg:p-5 flex-col" id="OtherBody">
+            
+        <header class="w-full p-3 sm:p-4 rounded-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3" id="attendanceHead">
+            <div class="flex flex-row gap-3 items-center">
+                <button id="menuBtn" class="lg:hidden p-2 rounded-lg bg-[#0E1142] text-white items-center justify-center flex shrink-0" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <nav class="p-3 sm:p-4 rounded-lg bg-[#0E1142] text-white items-center justify-center flex shrink-0"><i class="fa-solid fa-calendar-check text-2xl sm:text-3xl lg:text-[48px]"></i></nav>
+                <nav class="flex flex-col gap-1 sm:gap-2">
+                    <span class="font-semibold text-xl sm:text-2xl lg:text-4xl">Attendance Management</span>
+                    <span class="text-sm sm:text-base lg:text-lg">Monitor student attendance and manage records.</span>
+                </nav>
+            </div>
+            <div class="flex">
+                <div class="flex flex-row gap-2 items-center px-3 py-1.5 bg-blue-700 rounded-full shrink-0">
+                    <nav class="w-3 h-3 bg-blue-400 rounded-full"></nav>
+                    <span class="text-white text-xs sm:text-sm whitespace-nowrap">Live Session</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Filters -->
+         <article class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-4 p-2 sm:p-3 w-full">
+            <div class="flex flex-col w-full">
+               <span class="spanHead">Course</span>
+               <label class="course-select">
+ <select name="course" id="course">
+    <option value="Csc 101" selected>CSC 101 - Introduction to Computing</option>
+    <option value="Mth 101">MTH 101 - General Mathematics I</option>
+    <option value="Gst 101">GST 101 - Use of English</option>
+    <option value="Phy 101">PHY 101 - General Physics I</option>
+    <option value="Chm 101">CHM 101 - General Chemistry I</option>
+ </select>
+ <i class="fa-solid fa-chevron-down drop-down"></i>
+                </label>
+            </div>
+
+            <div class="flex flex-col w-full">
+               <span class="spanHead">Date</span>
+               <label class="course-select">
+ <input type="date" id="attendance-date" name="attendance-date" value="2026-12-14" class="w-full border border-[#0E1142] outline-none p-3 rounded-[10px] cursor-pointer font-semibold bg-transparent">
+                </label>
+            </div>
+
+            <div class="flex flex-col w-full">
+               <span class="spanHead">Lecture Time</span>
+               <label class="course-select">
+ <select name="lecture-time" id="lecture-time">
+    <option value="8am-10am" selected>08:00 AM - 10:00 AM</option>
+    <option value="10am-12pm">10:00 AM - 12:00 PM</option>
+    <option value="12pm-2pm">12:00 PM - 02:00 PM</option>
+    <option value="2pm-4pm">02:00 PM - 04:00 PM</option>
+    <option value="4pm-6pm">04:00 PM - 06:00 PM</option>
+ </select>
+ <i class="fa-solid fa-chevron-down drop-down"></i>
+                </label>
+            </div>
+
+            <div class="flex flex-col w-full">
+               <span class="spanHead">Status</span>
+               <label class="course-select">
+ <select name="status-filter" id="status-filter">
+    <option value="all" selected>All Students</option>
+    <option value="present">Present</option>
+    <option value="absent">Absent</option>
+ </select>
+ <i class="fa-solid fa-chevron-down drop-down"></i>
+                </label>
+            </div>
+         </article>
+
+         <!-- Stats -->
+         <nav class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 p-2 sm:p-3 mt-2" id="FirstGrid">
+        <article class="w-full p-4 gap-4 sm:gap-5 flex flex-row justify-center items-center min-h-[7rem] rounded-xl hover-box">
+             <div class="w-12 h-12 sm:w-15 sm:h-15 border rounded-full flex items-center justify-center bg-white shrink-0">
+                <i class="fa-solid fa-users text-xl sm:text-3xl" id="icon"></i>
+             </div>
+             <nav class="flex flex-col gap-1 sm:gap-2">
+  <p class="text-xs sm:text-sm font-semibold">Total Students</p>
+            <span class="font-bold text-xl sm:text-2xl" id="stat-total">8</span>
+            <p class="text-xs sm:text-sm font-semibold">Registered for course</p>
+             </nav>
+          
+        </article>
+        
+        <article class="w-full p-4 gap-4 sm:gap-5 flex flex-row justify-center items-center min-h-[7rem] rounded-xl hover-box">
+             <div class="w-12 h-12 sm:w-15 sm:h-15 border rounded-full flex items-center justify-center bg-white shrink-0">
+                <i class="fa-solid fa-user-check text-xl sm:text-3xl" id="icongreen"></i>
+             </div>
+             <nav class="flex flex-col gap-1 sm:gap-2">
+  <p class="text-xs sm:text-sm font-semibold">Present</p>
+            <span class="font-bold text-xl sm:text-2xl" id="stat-present">6</span>
+            <p class="text-xs sm:text-sm font-semibold">Marked present</p>
+             </nav>
+          
+        </article>
+        
+        <article class="w-full p-4 gap-4 sm:gap-5 flex flex-row justify-center items-center min-h-[7rem] rounded-xl hover-box">
+             <div class="w-12 h-12 sm:w-15 sm:h-15 border rounded-full flex items-center justify-center bg-white shrink-0">
+                <i class="fa-solid fa-user-xmark text-xl sm:text-3xl" id="iconred"></i>
+             </div>
+             <nav class="flex flex-col gap-1 sm:gap-2">
+  <p class="text-xs sm:text-sm font-semibold">Absent</p>
+            <span class="font-bold text-xl sm:text-2xl" id="stat-absent">2</span>
+            <p class="text-xs sm:text-sm font-semibold">Not checked in</p>
+             </nav>
+          
+        </article>
+        
+        <article class="w-full p-4 gap-4 sm:gap-5 flex flex-row justify-center items-center min-h-[7rem] rounded-xl hover-box">
+             <div class="w-12 h-12 sm:w-15 sm:h-15 border rounded-full flex items-center justify-center bg-white shrink-0">
+                <i class="fa-solid fa-percent text-xl sm:text-3xl" id="iconblue"></i>
+             </div>
+             <nav class="flex flex-col gap-1 sm:gap-2">
+  <p class="text-xs sm:text-sm font-semibold">Attendance Rate</p>
+            <span class="font-bold text-xl sm:text-2xl" id="stat-rate">75%</span>
+            <p class="text-xs sm:text-sm font-semibold">Present out of total</p>
+             </nav>
+          
+        </article>
+         </nav>
+
+        <!-- Attendance Records -->
+        <div class="mt-4 sm:mt-5 rounded-xl border border-[#0E1142]/20 overflow-hidden">
+            <header class="w-full p-3 sm:p-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-3 bg-[#0E1142] text-white">
+                <div class="flex flex-col">
+                    <span class="font-bold text-lg sm:text-xl">Attendance Records</span>
+                    <span id="session-line" class="text-xs sm:text-sm text-white/80">CSC 101 • Monday, Dec 14, 2026 • 08:00 AM - 10:00 AM</span>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 items-stretch sm:items-center w-full md:w-auto">
+                    <div class="w-full sm:w-56 md:w-72 h-10 bg-white flex flex-row rounded-lg px-3 justify-center gap-3 items-center">
+                        <i class="fa-solid fa-magnifying-glass text-gray-500 text-sm shrink-0"></i>
+                        <input type="text" id="search-input" placeholder="Search student name or matric no..." class="w-full h-full bg-transparent outline-none text-[#0E1142] placeholder:text-gray-400 text-sm">
+                    </div>
+                    <button id="pdf-import-btn" class="h-10 px-4 rounded-lg bg-[#9900CC] text-white font-semibold text-sm whitespace-nowrap cursor-pointer">Import</button>
+                    <button id="export-btn" class="h-10 px-4 rounded-lg bg-white text-[#0E1142] font-semibold text-sm whitespace-nowrap">Export</button>
+                </div>
+                <input type="file" id="pdf-import-input" accept="application/pdf,.pdf" hidden>
+            </header>
+
+            <p id="pdf-status" class="hidden px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold bg-white border-t border-[#0E1142]/10"></p>
+
+            <div class="overflow-x-auto bg-white">
+                <table class="w-full text-left border-collapse min-w-[900px]">
+                    <thead>
+                        <tr class="text-xs sm:text-sm font-semibold text-white" id="RecentAct" style="background-color:#0E1142">
+                            <th class="p-2 sm:p-4">S/N</th>
+                            <th class="p-2 sm:p-4">Student Name</th>
+                            <th class="p-2 sm:p-4">Matric Number</th>
+                            <th class="p-2 sm:p-4">Department</th>
+                            <th class="p-2 sm:p-4">Level</th>
+                            <th class="p-2 sm:p-4">Status</th>
+                            <th class="p-2 sm:p-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-xs sm:text-sm text-[#0E1142]" id="attendance-tbody">
+                        <tr class="border-b border-[#0E1142]/10">
+                            <td class="p-2 sm:p-4">1</td>
+                            <td class="p-2 sm:p-4 font-medium">Adebayo Samuel</td>
+                            <td class="p-2 sm:p-4">CSC/2023/001</td>
+                            <td class="p-2 sm:p-4">Computer Science</td>
+                            <td class="p-2 sm:p-4">300</td>
+                            <td class="p-2 sm:p-4"><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700"><span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>Present</span></td>
+                            <td class="p-2 sm:p-4"><div class="flex gap-1.5 sm:gap-2"><button type="button" class="view-btn w-8 h-8 rounded-lg bg-[#0E1142] text-white flex items-center justify-center cursor-pointer" title="View record" aria-label="View record"><i class="fa-solid fa-eye text-xs sm:text-sm"></i></button><button type="button" class="edit-btn w-8 h-8 rounded-lg bg-[#9900CC] text-white flex items-center justify-center cursor-pointer" title="Edit status" aria-label="Edit status"><i class="fa-solid fa-pen text-xs sm:text-sm"></i></button></div></td>
+                        </tr>
+                        <tr class="border-b border-[#0E1142]/10">
+                            <td class="p-2 sm:p-4">2</td>
+                            <td class="p-2 sm:p-4 font-medium">Blessing Johnson</td>
+                            <td class="p-2 sm:p-4">CSC/2023/032</td>
+                            <td class="p-2 sm:p-4">Computer Science</td>
+                            <td class="p-2 sm:p-4">300</td>
+                            <td class="p-2 sm:p-4"><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>Absent</span></td>
+                            <td class="p-2 sm:p-4"><div class="flex gap-1.5 sm:gap-2"><button type="button" class="view-btn w-8 h-8 rounded-lg bg-[#0E1142] text-white flex items-center justify-center cursor-pointer" title="View record" aria-label="View record"><i class="fa-solid fa-eye text-xs sm:text-sm"></i></button><button type="button" class="edit-btn w-8 h-8 rounded-lg bg-[#9900CC] text-white flex items-center justify-center cursor-pointer" title="Edit status" aria-label="Edit status"><i class="fa-solid fa-pen text-xs sm:text-sm"></i></button></div></td>
+                        </tr>
+                        <tr class="border-b border-[#0E1142]/10">
+                            <td class="p-2 sm:p-4">3</td>
+                            <td class="p-2 sm:p-4 font-medium">Daniel Osei</td>
+                            <td class="p-2 sm:p-4">CSC/2023/067</td>
+                            <td class="p-2 sm:p-4">Computer Science</td>
+                            <td class="p-2 sm:p-4">300</td>
+                            <td class="p-2 sm:p-4"><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>Absent</span></td>
+                            <td class="p-2 sm:p-4"><div class="flex gap-1.5 sm:gap-2"><button type="button" class="view-btn w-8 h-8 rounded-lg bg-[#0E1142] text-white flex items-center justify-center cursor-pointer" title="View record" aria-label="View record"><i class="fa-solid fa-eye text-xs sm:text-sm"></i></button><button type="button" class="edit-btn w-8 h-8 rounded-lg bg-[#9900CC] text-white flex items-center justify-center cursor-pointer" title="Edit status" aria-label="Edit status"><i class="fa-solid fa-pen text-xs sm:text-sm"></i></button></div></td>
+                        </tr>
+                        <tr class="border-b border-[#0E1142]/10">
+                            <td class="p-2 sm:p-4">4</td>
+                            <td class="p-2 sm:p-4 font-medium">Emeka Nwosu</td>
+                            <td class="p-2 sm:p-4">CSC/2023/045</td>
+                            <td class="p-2 sm:p-4">Computer Science</td>
+                            <td class="p-2 sm:p-4">300</td>
+                            <td class="p-2 sm:p-4"><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700"><span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>Present</span></td>
+                            <td class="p-2 sm:p-4"><div class="flex gap-1.5 sm:gap-2"><button type="button" class="view-btn w-8 h-8 rounded-lg bg-[#0E1142] text-white flex items-center justify-center cursor-pointer" title="View record" aria-label="View record"><i class="fa-solid fa-eye text-xs sm:text-sm"></i></button><button type="button" class="edit-btn w-8 h-8 rounded-lg bg-[#9900CC] text-white flex items-center justify-center cursor-pointer" title="Edit status" aria-label="Edit status"><i class="fa-solid fa-pen text-xs sm:text-sm"></i></button></div></td>
+                        </tr>
+                        <tr class="border-b border-[#0E1142]/10">
+                            <td class="p-2 sm:p-4">5</td>
+                            <td class="p-2 sm:p-4 font-medium">Fatima Abdullahi</td>
+                            <td class="p-2 sm:p-4">CSC/2023/052</td>
+                            <td class="p-2 sm:p-4">Computer Science</td>
+                            <td class="p-2 sm:p-4">300</td>
+                            <td class="p-2 sm:p-4"><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700"><span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>Present</span></td>
+                            <td class="p-2 sm:p-4"><div class="flex gap-1.5 sm:gap-2"><button type="button" class="view-btn w-8 h-8 rounded-lg bg-[#0E1142] text-white flex items-center justify-center cursor-pointer" title="View record" aria-label="View record"><i class="fa-solid fa-eye text-xs sm:text-sm"></i></button><button type="button" class="edit-btn w-8 h-8 rounded-lg bg-[#9900CC] text-white flex items-center justify-center cursor-pointer" title="Edit status" aria-label="Edit status"><i class="fa-solid fa-pen text-xs sm:text-sm"></i></button></div></td>
+                        </tr>
+                        <tr class="border-b border-[#0E1142]/10">
+                            <td class="p-2 sm:p-4">6</td>
+                            <td class="p-2 sm:p-4 font-medium">Grace Efe</td>
+                            <td class="p-2 sm:p-4">CSC/2023/078</td>
+                            <td class="p-2 sm:p-4">Computer Science</td>
+                            <td class="p-2 sm:p-4">300</td>
+                            <td class="p-2 sm:p-4"><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700"><span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>Present</span></td>
+                            <td class="p-2 sm:p-4"><div class="flex gap-1.5 sm:gap-2"><button type="button" class="view-btn w-8 h-8 rounded-lg bg-[#0E1142] text-white flex items-center justify-center cursor-pointer" title="View record" aria-label="View record"><i class="fa-solid fa-eye text-xs sm:text-sm"></i></button><button type="button" class="edit-btn w-8 h-8 rounded-lg bg-[#9900CC] text-white flex items-center justify-center cursor-pointer" title="Edit status" aria-label="Edit status"><i class="fa-solid fa-pen text-xs sm:text-sm"></i></button></div></td>
+                        </tr>
+                        <tr class="border-b border-[#0E1142]/10">
+                            <td class="p-2 sm:p-4">7</td>
+                            <td class="p-2 sm:p-4 font-medium">Ibrahim Musa</td>
+                            <td class="p-2 sm:p-4">CSC/2023/021</td>
+                            <td class="p-2 sm:p-4">Computer Science</td>
+                            <td class="p-2 sm:p-4">300</td>
+                            <td class="p-2 sm:p-4"><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700"><span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>Present</span></td>
+                            <td class="p-2 sm:p-4"><div class="flex gap-1.5 sm:gap-2"><button type="button" class="view-btn w-8 h-8 rounded-lg bg-[#0E1142] text-white flex items-center justify-center cursor-pointer" title="View record" aria-label="View record"><i class="fa-solid fa-eye text-xs sm:text-sm"></i></button><button type="button" class="edit-btn w-8 h-8 rounded-lg bg-[#9900CC] text-white flex items-center justify-center cursor-pointer" title="Edit status" aria-label="Edit status"><i class="fa-solid fa-pen text-xs sm:text-sm"></i></button></div></td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 sm:p-4">8</td>
+                            <td class="p-2 sm:p-4 font-medium">Okonkwo Chiamaka</td>
+                            <td class="p-2 sm:p-4">CSC/2023/014</td>
+                            <td class="p-2 sm:p-4">Computer Science</td>
+                            <td class="p-2 sm:p-4">300</td>
+                            <td class="p-2 sm:p-4"><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700"><span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>Present</span></td>
+                            <td class="p-2 sm:p-4"><div class="flex gap-1.5 sm:gap-2"><button type="button" class="view-btn w-8 h-8 rounded-lg bg-[#0E1142] text-white flex items-center justify-center cursor-pointer" title="View record" aria-label="View record"><i class="fa-solid fa-eye text-xs sm:text-sm"></i></button><button type="button" class="edit-btn w-8 h-8 rounded-lg bg-[#9900CC] text-white flex items-center justify-center cursor-pointer" title="Edit status" aria-label="Edit status"><i class="fa-solid fa-pen text-xs sm:text-sm"></i></button></div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-3 p-3 sm:p-4 bg-white border-t border-[#0E1142]/10 text-xs sm:text-sm text-[#0E1142]">
+                <p id="showing-text">Showing 1-8 of 8 students</p>
+                <div class="flex items-center gap-1 sm:gap-2 flex-wrap justify-center" id="attendance-pagination"></div>
+            </div>
+        </div>
+</nav>
+    </section>
+  
+    </div>
+<script src="asset/js/script.js"></script>
+</body>
+</html>
