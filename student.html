@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="asset/js/tailwind-browser.js"></script>
+    <link rel="stylesheet" href="asset/css/students.css">
+    <link rel="stylesheet" href="asset/css/fontawesome.css">
+<title>Attendxx - Students</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%239900CC'/><text x='16' y='23' font-size='19' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>A</text></svg>">
+</head>
+<body class="flex bg-[#121212] flex-row">
+    <div class="flex flex-row w-full h-full" id="Body-container">
+    <!-- Side bar -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+    <section class="shrink-0" id="Section1">
+<nav class="w-55 h-full bg-[#0E1142] lg:w-65 fixed -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out p-1 flex text-white z-50" id="FirstNAv">
+        <div class="w-full flex flex-col p-2 lg:p-3">
+            <header class="flex gap-3 flex-row items-center ">
+               <i class="fa-solid fa-fingerprint font-bold text-xl lg:text-3xl text-white"></i>
+                <p class="text-[25px] lg:text-[30px] font-bold">BIOATTEND</p>
+              
+            </header>
+            <div class="flex mt-4 "><p class="text-[12px] lg:text-[16px] font-semibold">SMART ATTENDANCE SYSTEM</p></div>
+            <div class="flex flex-col mt-7">
+                <p class="font-semibold text-lg lg:text-xl">MAIN MENU</p>
+                <a href="index.html" class="flex flex-row mt-3 gap-4 items-center text-[14px] lg:text-[16px] cursor-pointer hover:bg-[#9900CC] rounded-lg h-10 p-2 hover:text-white">
+ <i class="fa-solid fa-gauge-high"></i>
+                    <p>Dashboard</p>              
+</a>      
+                   <a href="attendance.html" class="flex flex-row mt-1 gap-4 items-center cursor-pointer text-[14px] lg:text-[16px] hover:bg-[#9900CC] rounded-lg h-10 p-2 hover:text-white">
+                   <i class="fa-solid fa-clipboard-check"></i>
+                    <p>Attendance</p>
+    </a>
+                <a href="students.html" class="flex flex-row mt-1 gap-4 items-center text-[14px] lg:text-[16px] cursor-pointer hover:bg-[#9900CC] rounded-lg h-10 p-2 hover:text-white">
+                   <i class="fa-solid fa-users"></i>
+                    <p>Students</p>
+                </a>
+                <a href="courses.html" class="flex flex-row mt-1 gap-4 items-center text-[14px] lg:text-[16px] cursor-pointer hover:bg-[#9900CC] rounded-lg h-10 p-2 hover:text-white">
+                   <i class="fa-solid fa-book-open"></i>
+                    <p>Courses</p>
+                </a>
+                <nav class="flex flex-row mt-1 gap-4 items-center text-[14px] lg:text-[16px] cursor-pointer hover:bg-[#9900CC] rounded-lg h-10 p-2 hover:text-white">
+                   <i class="fa-solid fa-chalkboard-user"></i>
+                    <p>Lecturers & Staffs</p>
+                </nav>
+                <nav class="flex flex-row mt-1 gap-4 items-center text-[14px] lg:text-[16px] cursor-pointer hover:bg-[#9900CC] rounded-lg h-10 p-2 hover:text-white">
+                   <i class="fa-solid fa-chart-line"></i>
+                    <p>Reports & Analytics</p>
+                </nav>
+    
+            </div>
+            <div class="flex flex-col mt-4">
+                <p class="font-semibold text-lg lg:text-xl">ADMINSTRATION</p>
+                <nav class="flex flex-row mt-3 gap-4 cursor-pointer items-center text-[14px] lg:text-[16px] hover:bg-[#9900CC] rounded-lg h-10 p-2 hover:text-white">
+                   <i class="fa-solid fa-fingerprint"></i>
+                    <p>Biometric Devices</p>
+             </div>
+                <nav class="flex flex-row mt-1 gap-4 cursor-pointer items-center text-[14px] lg:text-[16px] hover:bg-[#9900CC] rounded-lg h-10 p-2 hover:text-white">
+                   <i class="fa-solid fa-gear"></i>
+                    <p>Settings</p>
+                </nav>
+            <footer class="w-full h-15  items-center justify-center flex gap-3 flex-row mt-15">
+                <div class="w-12 h-12 bg-white text-[#0E1142] flex justify-center items-center font-bold text-[14px] rounded-full">AD</div>
+                <p class="font-semibold text-[15px] lg:text-[18px]">Department Admin</p>
+            </footer>
+            
+        </div>
+    </nav>
+    </section>
+     
+     <!-- other section -->
+     
+    <section class="flex-1 min-w-0 min-h-screen">
+        <nav class=" w-full flex p-3 sm:p-4 lg:p-5 flex-col" id="OtherBody">
+
+        <!-- ===== Page header ===== -->
+        <header class="w-full p-3 sm:p-4 rounded-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3" id="studentsHead">
+            <div class="flex flex-row gap-3 items-center">
+                <button id="menuBtn" class="lg:hidden p-2 rounded-lg bg-[#0E1142] text-white items-center justify-center flex shrink-0" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <nav class="page-icon"><i class="fa-solid fa-users"></i></nav>
+                <nav class="flex flex-col gap-1 sm:gap-2">
+                    <span class="font-semibold text-xl sm:text-2xl lg:text-4xl">Students</span>
+                    <span class="text-sm sm:text-base lg:text-lg">View and manage all registered students</span>
+                </nav>
+            </div>
+            <div class="flex">
+                <span class="live-pill"><span class="w-2 h-2 rounded-full bg-white"></span>Live Session</span>
+            </div>
+        </header>
+
+        <!-- ===== Stat cards ===== -->
+        <section id="StatGrid">
+            <article class="stat-card total">
+                <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                <nav class="stat-text">
+                    <span class="stat-label">Total Students</span>
+                    <span class="stat-number" id="stat-total">120</span>
+                </nav>
+            </article>
+            <article class="stat-card active">
+                <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+                <nav class="stat-text">
+                    <span class="stat-label">Active Students</span>
+                    <span class="stat-number" id="stat-active">118</span>
+                    <span class="stat-pct" id="stat-active-pct">98.3%</span>
+                </nav>
+            </article>
+            <article class="stat-card inactive">
+                <div class="stat-icon"><i class="fa-solid fa-circle-xmark"></i></div>
+                <nav class="stat-text">
+                    <span class="stat-label">Inactive Students</span>
+                    <span class="stat-number" id="stat-inactive">2</span>
+                    <span class="stat-pct" id="stat-inactive-pct">1.7%</span>
+                </nav>
+            </article>
+        </section>
+
+        <!-- ===== Import from Excel ===== -->
+        <article class="panel import-panel">
+            <div class="import-info">
+                <div class="excel-icon"><i class="fa-solid fa-file-excel"></i></div>
+                <nav class="import-text">
+                    <span class="import-title">Import Students from Excel</span>
+                    <span class="import-sub">Upload a file (.xlsx or .xls) containing student details.</span>
+                </nav>
+            </div>
+            <div class="import-actions">
+                <input type="file" id="excel-file" accept=".xlsx,.xls,.csv" aria-label="Excel file to import students from" hidden>
+                <button type="button" id="choose-file" class="btn btn-navy"><i class="fa-solid fa-upload"></i> Choose Excel File</button>
+                <button type="button" id="import-btn" class="btn btn-import"><i class="fa-solid fa-download"></i> Import Now</button>
+            </div>
+            <p class="import-status" id="import-status" role="status"></p>
+        </article>
+
+        <!-- ===== Filters ===== -->
+        <section class="filters">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="student-search" placeholder="Search by name, matric number..." autocomplete="off" aria-label="Search students">
+            </div>
+            <div class="filter-select">
+                <i class="fa-solid fa-graduation-cap filter-icon"></i>
+                <select id="dept-filter" aria-label="Filter by department"></select>
+                <i class="fa-solid fa-chevron-down filter-chevron"></i>
+            </div>
+            <div class="filter-select">
+                <span class="filter-dot"></span>
+                <select id="status-filter" aria-label="Filter by status">
+                    <option value="all">All Status</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+                <i class="fa-solid fa-chevron-down filter-chevron"></i>
+            </div>
+            <button type="button" id="reset-btn" class="btn-reset"><i class="fa-solid fa-rotate"></i> Reset</button>
+        </section>
+
+        <!-- ===== Students List ===== -->
+        <article class="panel panel-table">
+            <div class="list-head">
+                <h2 class="list-title"><i class="fa-solid fa-user-group"></i> Students List</h2>
+                <span class="pill-light" id="student-count">120 Students</span>
+            </div>
+            <div class="table-scroll">
+                <table class="students-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Matric Number</th>
+                            <th>Full Name</th>
+                            <th>Department</th>
+                            <th>Level</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="students-tbody"></tbody>
+                </table>
+            </div>
+            <div class="table-foot">
+                <div class="pagination" id="pagination"></div>
+                <span class="showing" id="showing-text">Showing 1-8 of 120 students</span>
+            </div>
+        </article>
+
+        </nav>
+    </section>
+
+    </div>
+<script src="asset/js/xlsx.full.min.js"></script>
+<script src="asset/js/script.js"></script>
+</body>
+</html>
